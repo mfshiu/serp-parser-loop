@@ -139,10 +139,22 @@ module Evals
         records.zip(parsed).map do |rec, out|
           expected = Render.expected(rec)
           got = out["result"] || {}
-          wrong = expected.keys.reject { |k| got[k] == expected[k] }
+wrong = expected.keys.flat_map { |k| got[k] == expected[k] ? [] : wrong_fields(k, expected[k], got[k]) }
           { "id" => rec["id"], "exact" => out["error"].nil? && wrong.empty?, "wrong" => out["error"] ? ["error"] : wrong }
         end
       end
+    end
+
+    # "organic_results.snippet" rather than just "organic_results", so a silent fail says what broke.
+    def wrong_fields(key, expected, got)
+      return [key] unless expected.is_a?(Array) && expected.first.is_a?(Hash)
+
+      got = Array(got)
+      fields = expected.each_with_index.flat_map do |item, i|
+        item.keys.reject { |f| got[i].is_a?(Hash) && got[i][f] == item[f] }
+      end
+      fields << "count" if got.size != expected.size
+      fields.uniq.map { |f| "#{key}.#{f}" }
     end
 
     def commit(dir, message)

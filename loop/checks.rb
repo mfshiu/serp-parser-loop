@@ -14,7 +14,10 @@ module ParserLoop
     MIN_SNIPPET_SHARE = 0.7
     MIN_OVERLAP = 0.5
     ENGINE_HOSTS = %w[acme.example www.acme.example ads.acme.example].freeze
-    AD_LABEL = /\A(ad|ads|sponsored)\z/i
+AD_LABEL = /\A(ad|ads|sponsored)\z/i
+TEXT_FIELDS = %w[title displayed_link date snippet].freeze
+LEFTOVER = /\A[[:space:]·—–|•›»:;,-]|[[:space:]]\z/
+MAX_FIELD_DRIFT = 0.4
 
     Violation = Data.define(:code, :detail) do
       def to_h = { "code" => code.to_s, "detail" => detail }
@@ -29,11 +32,13 @@ module ParserLoop
       organic = Array(result["organic_results"])
       ads = Array(result["ads"])
       out = page_violations(result, organic)
-      organic.each_with_index { |item, i| out.concat(item_violations(item, i, "organic_results")) }
+organic.each_with_index { |item, i| out.concat(item_violations(item, i, "organic_results")) }
+out.concat(leftover_violations(organic))
       ads.each_with_index { |item, i| out.concat(item_violations(item, i, "ads")) }
       out.concat(duplicate_violations(organic))
       out.concat(snippet_violations(organic))
-      out.concat(overlap_violations(organic, last_good)) if last_good
+out.concat(overlap_violations(organic, last_good)) if last_good
+out.concat(drift_violations(organic, last_good)) if last_good
       out.concat(ad_label_violations(html, ads)) if html
       out
     end
@@ -106,6 +111,38 @@ module ParserLoop
 
       [violation(:low_overlap, format("only %<pct>d%% of the last good parse's links are still there", pct: share * 100))]
     end
+
+# Glue between fields left in a field: a snippet that starts with " · " because the date
+# separator changed. Added after the evals caught Sonnet shipping exactly that, 5 runs in 21.
+def leftover_violations(organic)
+  organic.each_with_index.flat_map do |item, i|
+    next [] unless item.is_a?(Hash)
+
+    TEXT_FIELDS.filter_map do |field|
+      value = item[field]
+      next unless value.is_a?(String) && value.match?(LEFTOVER)
+
+      violation(:separator_left, "organic_results[#{i}].#{field} starts with a separator or has stray space: #{value[0, 60].inspect}")
+    end
+  end
+end
+
+# What a given URL's result says changes slowly. If one field differs from yesterday's parse
+# on many of the same URLs, the parser is reading that field from the wrong place.
+def drift_violations(organic, last_good)
+  before = Array(last_good["organic_results"]).to_h { |o| [o["link"], o] }
+  shared = organic.select { |o| o.is_a?(Hash) && before.key?(o["link"]) }
+  return [] if shared.size < MIN_ORGANIC
+
+  TEXT_FIELDS.filter_map do |field|
+    changed = shared.reject { |o| o[field] == before[o["link"]][field] }
+    next if changed.size < 2 || changed.size.fdiv(shared.size) < MAX_FIELD_DRIFT
+
+    example = changed.first
+    violation(:field_drift, "#{field} differs from yesterday's parse on #{changed.size} of #{shared.size} results, " \
+                            "e.g. #{example[field].inspect[0, 70]} was #{before[example['link']][field].inspect[0, 70]}")
+  end
+end
 
     # The page shows more "Ad" or "Sponsored" labels than the parser returned ads. Added after the
     # evals caught a fix that dropped ads while every other check passed (evals/fake_agents/drops_ads.rb).

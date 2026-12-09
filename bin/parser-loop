@@ -7,7 +7,7 @@
 #   bin/parser-loop --open-pr            commit to a branch and open a draft pull request
 #   bin/parser-loop --agent script:x.rb  use a scripted agent instead of Claude Code
 #
-# Default agents: Claude Sonnet first, Claude Opus if Sonnet's attempt fails verification.
+# Default agents: Haiku, then Sonnet, then Opus, each only if the one before fails verification.
 # Writes tmp/parser-loop/report.json and report.md. Exit status: 0 healthy, fixed or handed off,
 # 1 gave up, 2 couldn't run.
 
@@ -25,7 +25,7 @@ OptionParser.new do |o|
   o.on("--report-dir DIR") { |v| opts[:report_dir] = File.expand_path(v) }
 end.parse!
 
-specs = opts[:agents].empty? ? %w[claude:claude-sonnet-5-5 claude:claude-opus-5-5] : opts[:agents]
+specs = opts[:agents].empty? ? %w[claude:claude-haiku-5-5 claude:claude-sonnet-5-5 claude:claude-opus-5-5] : opts[:agents]
 agents = specs.map do |spec|
   kind, arg = spec.split(":", 2)
   case kind

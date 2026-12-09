@@ -37,6 +37,18 @@ RSpec.describe ParserLoop::Checks do
     expect(codes(good.merge("organic_results" => others), last_good: good)).to eq([:low_overlap])
   end
 
+it "flags separator characters left at the start of a field" do
+  organic = good["organic_results"].map { |o| o["date"] ? o.merge("snippet" => " · #{o['snippet']}") : o }
+  expect(codes(good.merge("organic_results" => organic))).to include(:separator_left)
+end
+
+it "flags a field that changed on many of yesterday's URLs" do
+  organic = good["organic_results"].map { |o| o.merge("title" => "#{o['title']} | Trail") }
+  expect(codes(good.merge("organic_results" => organic), last_good: good)).to eq([:field_drift])
+  one_changed = good["organic_results"].each_with_index.map { |o, i| i.zero? ? o.merge("snippet" => "new text") : o }
+  expect(codes(good.merge("organic_results" => one_changed), last_good: good)).to be_empty
+end
+
   it "flags ads that were dropped when the page labels them" do
     html = File.read(File.join(FIXTURES, "acme", "v1", "trail-shoes.html"), encoding: "UTF-8")
     expect(codes(good, html:)).to be_empty
