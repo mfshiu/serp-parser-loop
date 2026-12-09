@@ -14,6 +14,8 @@ nightly capture ─► bin/check ─► triage (no model)
                                                                                                 └─ all fail ─► issue for a person
 ```
 
+A real run: [pull request #1](https://github.com/mfshiu/serp-parser-loop/pull/1) is what `bin/parser-loop --open-pr` opened from a fresh clone after the captures on `main` switched to the v6 markup. Haiku fixed the parser in 22 turns for $0.01, and the loop verified the fix and wrote the PR. CI on that PR failed at first, and the fix wasn't the cause. The loop's own end-to-end spec built its "broken" pages from the live parser, so once the parser learned v6 those pages were healthy. That spec now starts from the pinned v1 parser in `evals/baseline/`, as the evals do.
+
 ## The five questions
 
 **What triggers it?** `.github/workflows/parser-loop.yml` runs at 03:17 Taipei time, after the nightly capture, and can also be started by hand. In a real system the capture is the fetcher saving tonight's result pages for a fixed set of canary queries. Here, `ruby evals/render.rb` plays that part.

@@ -33,15 +33,10 @@ RSpec.describe ParserLoop::Runner do
     out.stdout
   end
 
+  # Starts from the pinned v1 parser, as the evals do, so the layouts stay broken after real fixes merge.
   def workdir(layout, status: 200)
     dir = Dir.mktmpdir("runner-spec")
-    files = ParserLoop::Shell.run("git", "ls-files", "-co", "--exclude-standard", "-z", chdir: ROOT).stdout.split("\0")
-    files.reject { |f| f.start_with?("evals/", "captures/", "tmp/") }.each do |f|
-      next unless File.file?(File.join(ROOT, f))
-
-      FileUtils.mkdir_p(File.dirname(File.join(dir, f)))
-      FileUtils.cp(File.join(ROOT, f), File.join(dir, f))
-    end
+    Evals::Harness.prepare(dir)
     FileUtils.mkdir_p(File.join(dir, "captures", "acme"))
     Render.records(split: "visible").each do |rec|
       base = File.join(dir, "captures", "acme", rec["id"])
