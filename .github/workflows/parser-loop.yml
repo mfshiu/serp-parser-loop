@@ -1,0 +1,49 @@
+name: parser-loop
+
+on:
+  schedule:
+    - cron: "17 19 * * *" # 03:17 in Taipei, after the nightly capture
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: parser-loop
+  cancel-in-progress: false
+
+jobs:
+  loop:
+    # Kill switch: scheduled runs happen only while the repository variable PARSER_LOOP_ENABLED is "true".
+    # A manual run always goes ahead, unless the variable is "false" or loop/DISABLED exists.
+    if: github.event_name == 'workflow_dispatch' || vars.PARSER_LOOP_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false # the agent step must not find a push token in .git/config
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code@2.1.309
+      - name: Run the loop
+        run: bin/parser-loop --open-pr
+        env:
+          # One of the two. The loop strips both, and GH_TOKEN, from the agent's environment
+          # except the Claude credential it needs.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          PARSER_LOOP_ENABLED: ${{ vars.PARSER_LOOP_ENABLED }}
+      - name: Keep the report and the agent transcripts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: parser-loop-${{ github.run_id }}
+          path: tmp/parser-loop/
+          if-no-files-found: ignore

@@ -24,7 +24,7 @@ module ParserLoop
     AUTHOR = { name: "parser-loop", email: "parser-loop@users.noreply.github.com" }.freeze
     NOT_PARSER = %w[blocked fetch_error empty].freeze
 
-    def initialize(root:, agents:, open_pr: false, report_dir: nil, log: $stdout, now: Time.now.utc)
+    def initialize(root:, agents:, open_pr: false, report_dir: nil, log: $stdout, now: Time.now.utc, github: nil)
       @root = root
       @agents = agents
       @open_pr = open_pr
@@ -32,7 +32,7 @@ module ParserLoop
       @log = log
       @now = now
       @git = Git.new(root)
-      @github = GitHub.new(root)
+      @github = github || GitHub.new(root)
       @report = { "started_at" => now.iso8601, "attempts" => [] }
     end
 

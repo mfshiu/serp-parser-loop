@@ -2,3 +2,4 @@
 /vendor/
 /tmp/
 .rspec_status
+/tmp-eval-*.log
