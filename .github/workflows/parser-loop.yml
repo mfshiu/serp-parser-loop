@@ -30,7 +30,9 @@ jobs:
           ruby-version: "3.4"
           bundler-cache: true
       - name: Install Claude Code
-        run: npm install -g @anthropic-ai/claude-code@2.1.309
+        run: |
+          npm install -g --foreground-scripts @anthropic-ai/claude-code@2.1.309
+          claude --version
       - name: Run the loop
         run: bin/parser-loop --open-pr
         env:

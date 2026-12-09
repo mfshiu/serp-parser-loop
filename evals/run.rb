@@ -16,27 +16,35 @@ require "optparse"
 require "fileutils"
 require_relative "harness"
 
-opts = { agents: [], repeat: 1, keep: false }
+opts = { agents: [], repeat: 1, keep: false, parallel: 1 }
 OptionParser.new do |o|
   o.on("--agent SPEC", "same as bin/parser-loop --agent; repeat for fallbacks") { |v| opts[:agents] << v }
   o.on("--cases LIST") { |v| opts[:cases] = v.split(",") }
   o.on("--repeat N", Integer) { |v| opts[:repeat] = v }
   o.on("--keep", "keep the work directories") { opts[:keep] = true }
+  o.on("--parallel N", Integer, "cases to run at once") { |v| opts[:parallel] = v }
   o.on("--label NAME", "name for the results file") { |v| opts[:label] = v }
 end.parse!
 abort "give at least one --agent" if opts[:agents].empty?
 
 agents = opts[:agents].map { |a| a.start_with?("script:") ? "script:#{File.expand_path(a.delete_prefix('script:'))}" : a }
 harness = Evals::Harness.new(agents:, keep: opts[:keep])
-rows = []
-Evals::Harness.cases(opts[:cases]).each do |kase|
-  opts[:repeat].times do |i|
-    print "#{kase['id']} ##{i + 1} ... "
-    row = harness.run(kase).merge("run" => i + 1)
-    rows << row
-    puts "#{row['verdict']} (#{row['outcome']}, $#{format('%.2f', row['cost_usd'])}, #{row['seconds']} s)"
+jobs = Queue.new
+Evals::Harness.cases(opts[:cases]).each { |kase| opts[:repeat].times { |i| jobs << [kase, i + 1] } }
+jobs.close
+done = Queue.new
+Array.new(opts[:parallel]) do
+  Thread.new do
+    while (job = jobs.pop)
+      kase, run = job
+      row = harness.run(kase).merge("run" => run)
+      puts "#{kase['id']} ##{run}: #{row['verdict']} (#{row['outcome']}, $#{format('%.2f', row['cost_usd'])}, #{row['seconds']} s)"
+      done << row
+    end
   end
-end
+end.each(&:join)
+order = Evals::Harness.cases(opts[:cases]).map { |c| c["id"] }
+rows = Array.new(done.size) { done.pop }.sort_by { |r| [order.index(r["case"]), r["run"]] }
 
 by_case = rows.group_by { |r| r["case"] }
 summary = {

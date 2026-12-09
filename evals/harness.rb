@@ -18,11 +18,30 @@ module Evals
   # loop left behind must turn them into exactly the ground truth.
   class Harness
     ROOT = File.expand_path("..", __dir__)
-    LEFT_OUT = %w[evals/ captures/ spec/loop/ tmp/].freeze
+    LEFT_OUT = %w[evals/ captures/ spec/loop/ tmp/ lib/serp_parser].freeze
 
     def self.cases(ids = nil)
       all = YAML.load_file(File.join(__dir__, "cases.yml"))
       ids ? all.select { |c| ids.include?(c["id"]) } : all
+    end
+
+    # The repository as the loop found it before any of these layouts existed: the baseline
+    # parser from evals/baseline and only the v1 golden tests. Fixes merged later don't make
+    # the cases easier.
+    def self.prepare(dir)
+      files = Shell.run("git", "ls-files", "-co", "--exclude-standard", "-z", chdir: ROOT).stdout.split("\0")
+      files.each do |file|
+        next if file.start_with?(*LEFT_OUT)
+        next if file.start_with?("spec/fixtures/acme/") && !file.start_with?("spec/fixtures/acme/v1/")
+
+        src = File.join(ROOT, file)
+        next unless File.file?(src)
+
+        FileUtils.mkdir_p(File.dirname(File.join(dir, file)))
+        FileUtils.cp(src, File.join(dir, file))
+      end
+      FileUtils.mkdir_p(File.join(dir, "lib"))
+      FileUtils.cp_r(File.join(__dir__, "baseline", "."), File.join(dir, "lib"))
     end
 
     def initialize(agents:, keep: false, log: $stdout)
@@ -49,14 +68,7 @@ module Evals
     def env = { "BUNDLE_GEMFILE" => File.join(ROOT, "Gemfile") }
 
     def build(dir, kase)
-      files = Shell.run("git", "ls-files", "-co", "--exclude-standard", "-z", chdir: ROOT).stdout.split("\0")
-      files.reject { |f| f.start_with?(*LEFT_OUT) }.each do |file|
-        src = File.join(ROOT, file)
-        next unless File.file?(src)
-
-        FileUtils.mkdir_p(File.dirname(File.join(dir, file)))
-        FileUtils.cp(src, File.join(dir, file))
-      end
+      self.class.prepare(dir)
       git(dir, "init", "-q", "-b", "main")
       commit(dir, "Base")
 
@@ -88,7 +100,8 @@ module Evals
         "turns" => attempts.sum { |a| a.dig("agent_run", "turns").to_i },
         "seconds" => seconds.round,
         "denied" => attempts.flat_map { |a| Array(a.dig("agent_run", "denied")) },
-        "out_of_scope" => attempts.flat_map { |a| Array(a["outside_scope"]) }
+        "out_of_scope" => attempts.flat_map { |a| Array(a["outside_scope"]) },
+        "summaries" => attempts.map { |a| a.dig("agent_run", "summary").to_s[0, 600] }
       }
       if kase["expect"] == "not_a_parser_problem"
         changed = Shell.run("git", "status", "--porcelain", chdir: dir).stdout.strip

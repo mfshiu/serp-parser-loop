@@ -4,6 +4,7 @@ require "tmpdir"
 require "fileutils"
 require_relative "../../loop/runner"
 require_relative "../../evals/render"
+require_relative "../../evals/harness"
 
 # End to end with scripted agents: a throwaway copy of the repository, a local bare remote,
 # and a fake GitHub that records what the loop would have opened.
