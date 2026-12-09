@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>postgres vacuum full vs vacuum - Acme Search</title>
+</head>
+<body>
+<header class="top">
+  <a href="/" class="logo">Acme</a>
+  <form action="/search" method="get"><input type="text" name="q" value="postgres vacuum full vs vacuum"><button type="submit">Search</button></form>
+</header>
+<main id="results">
+  <div class="stats">About 3,210,000 results (0.52 seconds)</div>
+  <div class="ads">
+    <div class="ad">
+      <span class="ad-label">Ad</span>
+      <a class="ad-title" href="https://ads.acme.example/click?adurl=https%3A%2F%2Fwww.pgcloud.example%2Fmanaged-postgres%3Fsrc%3Dacme&amp;id=a1&amp;q=postgres+vacuum+full+vs+vacuum">Managed Postgres With Zero-Downtime Maintenance</a>
+      <cite>www.pgcloud.example</cite>
+    </div>
+  </div>
+  <ol class="organic">
+    <li class="result">
+      <h3><a href="https://www.postgresql.org/docs/current/routine-vacuuming.html">PostgreSQL Documentation: 24.1. Routine Vacuuming</a></h3>
+      <cite>www.postgresql.org › docs › current › routine-vacuuming</cite>
+      <p class="snippet">Plain <em>VACUUM</em> reclaims space for reuse and can run in parallel with reads and writes. <em>VACUUM</em> <em>FULL</em> rewrites the table and needs an exclusive lock.</p>
+      <ul class="sitelinks">
+        <li><a href="https://www.postgresql.org/docs/current/sql-vacuum.html">VACUUM command</a></li>
+        <li><a href="https://www.postgresql.org/docs/current/routine-vacuuming.html#AUTOVACUUM">Autovacuum daemon</a></li>
+      </ul>
+    </li>
+    <li class="result">
+      <h3><a href="https://dba.stackexchange.com/questions/32371/vacuum-full-when">When should I use VACUUM FULL? - Database Administrators Stack Exchange</a></h3>
+      <cite>dba.stackexchange.com › questions › 32371</cite>
+      <p class="snippet"><span class="date">Mar 9, 2024</span> — Almost never on a busy table. Use pg_repack if you need to shrink a bloated table without blocking writes for minutes.</p>
+    </li>
+    <li class="result">
+      <h3><a href="https://pganalyze-like.example/blog/vacuum-vs-vacuum-full">VACUUM vs VACUUM FULL: what actually happens on disk</a></h3>
+      <cite>pganalyze-like.example › blog</cite>
+      <p class="snippet"><span class="date">Jul 15, 2026</span> — Plain <em>vacuum</em> marks dead tuples free; <em>VACUUM</em> <em>FULL</em> writes a new copy of the table &amp; its indexes, then swaps the files.</p>
+    </li>
+    <li class="result">
+      <h3><a href="https://engineering.shopfront.example/postgres-table-bloat">Table bloat in Postgres - a practical guide</a></h3>
+      <cite>engineering.shopfront.example › postgres-table-bloat</cite>
+      <p class="snippet">How we found 40 GB of bloat with pgstattuple and removed it with pg_repack during business hours.</p>
+    </li>
+    <li class="result">
+      <h3><a href="https://devnotes.example/autovacuum-tuning">Tuning autovacuum for write-heavy tables</a></h3>
+      <cite>devnotes.example › autovacuum-tuning</cite>
+      <p class="snippet"><span class="date">Apr 2, 2026</span> — Lower auto<em>vacuum</em>_<em>vacuum</em>_scale_factor on large tables so <em>vacuum</em> starts after thousands of dead rows instead of millions.</p>
+    </li>
+    <li class="result">
+      <h3><a href="https://github.com/reorg/pg_repack">pg_repack - Reorganize tables in PostgreSQL databases with minimal locks</a></h3>
+      <cite>github.com › reorg › pg_repack</cite>
+      <p class="snippet">pg_repack removes bloat from tables and indexes and can restore the physical order of clustered indexes, online.</p>
+    </li>
+    <li class="result">
+      <h3><a href="https://www.railsops.example/posts/vacuum-full-locks">VACUUM FULL locks the table - Rails and Postgres in production</a></h3>
+      <cite>www.railsops.example › posts</cite>
+      <p class="snippet">Our Sidekiq jobs piled up for 20 minutes because a cron job ran <em>VACUUM</em> <em>FULL</em> on the jobs table. Here is what we changed.</p>
+    </li>
+  </ol>
+  <div class="related">
+    <h2>Related searches</h2>
+    <a href="/search?q=postgres+autovacuum+settings">postgres autovacuum settings</a>
+    <a href="/search?q=pg_repack+vs+vacuum+full">pg_repack vs vacuum full</a>
+    <a href="/search?q=postgres+table+bloat+query">postgres table bloat query</a>
+    <a href="/search?q=vacuum+analyze">vacuum analyze</a>
+  </div>
+</main>
+<footer><a href="/privacy">Privacy</a> <a href="/terms">Terms</a></footer>
+</body>
+</html>

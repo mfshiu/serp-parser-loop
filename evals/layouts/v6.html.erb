@@ -1,0 +1,50 @@
+<%#
+  Obfuscated class names, title heading inside the link, date and snippet in separate spans.
+-%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title><%= h r["query"] %> - Acme Search</title>
+</head>
+<body>
+<div class="hdr7">
+  <a href="/" class="logo">Acme</a>
+  <form action="/search" method="get"><input type="text" name="q" value="<%= h r["query"] %>" autocomplete="off"></form>
+</div>
+<div id="search">
+  <div id="rcnt-stats" role="status">About <%= commas r["total_results"] %> results (<%= seconds %>s)</div>
+<%- unless r["ads"].empty? -%>
+  <div id="tads">
+<%- r["ads"].each_with_index do |a, i| -%>
+    <div class="pA7x">
+      <span class="pA7x-tag">Sponsored</span>
+      <a href="<%= h click_url(a["link"], i) %>"><div role="heading" aria-level="3"><%= h a["title"] %></div><span class="pA7x-d"><%= h a["displayed_link"] %></span></a>
+    </div>
+<%- end -%>
+  </div>
+<%- end -%>
+<%- r["organic"].each do |o| -%>
+  <div class="mR3k" data-hveid="<%= (o["link"].sum * 31).to_s(36) %>">
+    <div class="t0Qa">
+      <a href="<%= h o["link"] %>" ping="/log?x=<%= o["link"].sum %>"><h3 class="t9Lz"><%= h o["title"] %></h3><div class="u0Bc"><cite><%= h o["displayed_link"] %></cite></div></a>
+    </div>
+    <div class="d4Vg"><% if o["date"] %><span class="d4Vg-dt"><%= h o["date"] %></span><span aria-hidden="true"> — </span><% end %><span><%= highlight o["snippet"] %></span></div>
+<%- if o["sitelinks"] -%>
+    <table class="s1Lk"><tr>
+<%- o["sitelinks"].each do |s| -%>
+      <td><a href="<%= h s["link"] %>"><%= h s["title"] %></a></td>
+<%- end -%>
+    </tr></table>
+<%- end -%>
+  </div>
+<%- end -%>
+  <div id="bres">
+    <div role="heading" aria-level="2">Searches related to <%= h r["query"] %></div>
+<%- r["related_searches"].each do |q| -%>
+    <a class="r5Qe" href="<%= h search_url(q) %>"><div><%= h q %></div></a>
+<%- end -%>
+  </div>
+</div>
+</body>
+</html>

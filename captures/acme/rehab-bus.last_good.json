@@ -1,0 +1,67 @@
+{
+  "query": "台北 復康巴士 預約",
+  "total_results": 399640,
+  "ads": [],
+  "organic_results": [
+    {
+      "position": 1,
+      "title": "臺北市復康巴士預約訂車系統",
+      "link": "https://www.rehabus.example/booking",
+      "displayed_link": "www.rehabus.example › booking",
+      "snippet": "線上預約復康巴士，可預約 14 天內的車趟。每日早上 8 點開放隔日以後的預約，也可撥打訂車專線。",
+      "sitelinks": [
+        {
+          "title": "訂車規定",
+          "link": "https://www.rehabus.example/rules"
+        },
+        {
+          "title": "常見問題",
+          "link": "https://www.rehabus.example/faq"
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "title": "復康巴士怎麼訂？第一次預約流程整理",
+      "link": "https://blog.carenotes.example/rehabus-first-booking",
+      "displayed_link": "blog.carenotes.example › rehabus-first-booking",
+      "date": "Jun 3, 2026",
+      "snippet": "第一次使用要先申請乘車資格，核准後才能預約。本文整理電話與網路預約的差別，以及常見被退件的原因。"
+    },
+    {
+      "position": 3,
+      "title": "復康巴士 - 維基百科，自由的百科全書",
+      "link": "https://zh.wikipedia.org/wiki/%E5%BE%A9%E5%BA%B7%E5%B7%B4%E5%A3%AB",
+      "displayed_link": "zh.wikipedia.org › wiki › 復康巴士",
+      "snippet": "復康巴士是為身心障礙者提供的接送服務，車輛配有輪椅升降設備，由地方政府委託業者營運。"
+    },
+    {
+      "position": 4,
+      "title": "長照交通接送服務 | 衛生福利部",
+      "link": "https://www.mohw.example/ltc/transport",
+      "displayed_link": "www.mohw.example › ltc › transport",
+      "snippet": "長照需要等級第 4 級以上的長輩可使用交通接送服務，往返醫療院所，費用依失能等級與距離計算。"
+    },
+    {
+      "position": 5,
+      "title": "復康巴士預約不到怎麼辦？家屬經驗分享",
+      "link": "https://forum.familycare.example/t/rehabus-tips/8812",
+      "displayed_link": "forum.familycare.example › rehabus-tips",
+      "date": "Oct 21, 2026",
+      "snippet": "熱門時段很快就滿，建議開放時間一到就打電話；也可以先登記候補，取消的車趟會依序釋出。"
+    },
+    {
+      "position": 6,
+      "title": "Archived: 台北 復康巴士 預約",
+      "link": "https://archive.example/rehab-bus",
+      "displayed_link": "archive.example",
+      "snippet": "A page that ranked yesterday."
+    }
+  ],
+  "related_searches": [
+    "復康巴士 電話預約",
+    "復康巴士 收費標準",
+    "復康巴士 候補",
+    "長照 交通接送 申請"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "query": "sidekiq retry exponential backoff",
+  "total_results": 268000,
+  "ads": [],
+  "organic_results": [
+    {
+      "position": 1,
+      "title": "Error Handling - sidekiq/sidekiq Wiki - GitHub",
+      "link": "https://github.com/sidekiq/sidekiq/wiki/Error-Handling",
+      "displayed_link": "github.com › sidekiq › sidekiq › wiki › Error-Handling",
+      "snippet": "Sidekiq retries failed jobs with an exponential backoff, about 25 times over 21 days, before moving them to the Dead set.",
+      "sitelinks": [
+        {
+          "title": "Best Practices",
+          "link": "https://github.com/sidekiq/sidekiq/wiki/Best-Practices"
+        },
+        {
+          "title": "Advanced Options",
+          "link": "https://github.com/sidekiq/sidekiq/wiki/Advanced-Options"
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "title": "Customize retry delay with sidekiq_retry_in - Stack Overflow",
+      "link": "https://stackoverflow.com/questions/27925125/sidekiq-retry-in",
+      "displayed_link": "stackoverflow.com › questions › 27925125",
+      "date": "Feb 3, 2025",
+      "snippet": "Define sidekiq_retry_in in the worker and return the number of seconds; returning :kill sends the job straight to the Dead set."
+    },
+    {
+      "position": 3,
+      "title": "Retrying flaky HTTP calls in background jobs",
+      "link": "https://www.railsops.example/posts/retry-flaky-http",
+      "displayed_link": "www.railsops.example › posts",
+      "date": "Sep 11, 2026",
+      "snippet": "Add jitter so 10,000 failed jobs don't retry at the same second and knock the upstream API over again."
+    },
+    {
+      "position": 4,
+      "title": "Exponential backoff and jitter - AWS Architecture Blog",
+      "link": "https://aws-like.example/blogs/architecture/exponential-backoff-and-jitter",
+      "displayed_link": "aws-like.example › blogs › architecture",
+      "snippet": "Full jitter spreads retries evenly and finishes the work with the fewest calls in most simulations."
+    },
+    {
+      "position": 5,
+      "title": "sidekiq_options retry and dead - API docs",
+      "link": "https://www.rubydoc.example/gems/sidekiq/Sidekiq/Job/Options",
+      "displayed_link": "www.rubydoc.example › gems › sidekiq",
+      "snippet": "retry accepts true, false or a number of attempts; dead false skips the Dead set when retries run out."
+    },
+    {
+      "position": 6,
+      "title": "Idempotent jobs - why retries are only safe if your job is",
+      "link": "https://devnotes.example/idempotent-jobs",
+      "displayed_link": "devnotes.example › idempotent-jobs",
+      "snippet": "A retry can run your job twice. Use a unique key in the database so the second run is a no-op."
+    }
+  ],
+  "related_searches": [
+    "sidekiq retry count",
+    "sidekiq dead jobs",
+    "activejob retry_on wait",
+    "sidekiq unique jobs"
+  ]
+}

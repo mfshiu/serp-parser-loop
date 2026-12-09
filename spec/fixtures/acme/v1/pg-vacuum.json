@@ -1,0 +1,82 @@
+{
+  "query": "postgres vacuum full vs vacuum",
+  "total_results": 3210000,
+  "ads": [
+    {
+      "position": 1,
+      "title": "Managed Postgres With Zero-Downtime Maintenance",
+      "link": "https://www.pgcloud.example/managed-postgres?src=acme",
+      "displayed_link": "www.pgcloud.example"
+    }
+  ],
+  "organic_results": [
+    {
+      "position": 1,
+      "title": "PostgreSQL Documentation: 24.1. Routine Vacuuming",
+      "link": "https://www.postgresql.org/docs/current/routine-vacuuming.html",
+      "displayed_link": "www.postgresql.org › docs › current › routine-vacuuming",
+      "snippet": "Plain VACUUM reclaims space for reuse and can run in parallel with reads and writes. VACUUM FULL rewrites the table and needs an exclusive lock.",
+      "sitelinks": [
+        {
+          "title": "VACUUM command",
+          "link": "https://www.postgresql.org/docs/current/sql-vacuum.html"
+        },
+        {
+          "title": "Autovacuum daemon",
+          "link": "https://www.postgresql.org/docs/current/routine-vacuuming.html#AUTOVACUUM"
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "title": "When should I use VACUUM FULL? - Database Administrators Stack Exchange",
+      "link": "https://dba.stackexchange.com/questions/32371/vacuum-full-when",
+      "displayed_link": "dba.stackexchange.com › questions › 32371",
+      "date": "Mar 9, 2024",
+      "snippet": "Almost never on a busy table. Use pg_repack if you need to shrink a bloated table without blocking writes for minutes."
+    },
+    {
+      "position": 3,
+      "title": "VACUUM vs VACUUM FULL: what actually happens on disk",
+      "link": "https://pganalyze-like.example/blog/vacuum-vs-vacuum-full",
+      "displayed_link": "pganalyze-like.example › blog",
+      "date": "Jul 15, 2026",
+      "snippet": "Plain vacuum marks dead tuples free; VACUUM FULL writes a new copy of the table & its indexes, then swaps the files."
+    },
+    {
+      "position": 4,
+      "title": "Table bloat in Postgres - a practical guide",
+      "link": "https://engineering.shopfront.example/postgres-table-bloat",
+      "displayed_link": "engineering.shopfront.example › postgres-table-bloat",
+      "snippet": "How we found 40 GB of bloat with pgstattuple and removed it with pg_repack during business hours."
+    },
+    {
+      "position": 5,
+      "title": "Tuning autovacuum for write-heavy tables",
+      "link": "https://devnotes.example/autovacuum-tuning",
+      "displayed_link": "devnotes.example › autovacuum-tuning",
+      "date": "Apr 2, 2026",
+      "snippet": "Lower autovacuum_vacuum_scale_factor on large tables so vacuum starts after thousands of dead rows instead of millions."
+    },
+    {
+      "position": 6,
+      "title": "pg_repack - Reorganize tables in PostgreSQL databases with minimal locks",
+      "link": "https://github.com/reorg/pg_repack",
+      "displayed_link": "github.com › reorg › pg_repack",
+      "snippet": "pg_repack removes bloat from tables and indexes and can restore the physical order of clustered indexes, online."
+    },
+    {
+      "position": 7,
+      "title": "VACUUM FULL locks the table - Rails and Postgres in production",
+      "link": "https://www.railsops.example/posts/vacuum-full-locks",
+      "displayed_link": "www.railsops.example › posts",
+      "snippet": "Our Sidekiq jobs piled up for 20 minutes because a cron job ran VACUUM FULL on the jobs table. Here is what we changed."
+    }
+  ],
+  "related_searches": [
+    "postgres autovacuum settings",
+    "pg_repack vs vacuum full",
+    "postgres table bloat query",
+    "vacuum analyze"
+  ]
+}

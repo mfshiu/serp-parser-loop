@@ -1,0 +1,54 @@
+<%#
+  Ads move into the organic list and share its markup; only a small badge and the click URL tell them apart.
+  The first ad sits at the top, the rest after the third organic result.
+-%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title><%= h r["query"] %> - Acme Search</title>
+</head>
+<body>
+<header class="top">
+  <a href="/" class="logo">Acme</a>
+  <form action="/search" method="get"><input type="text" name="q" value="<%= h r["query"] %>"><button type="submit">Search</button></form>
+</header>
+<main id="results">
+  <div class="stats">About <%= commas r["total_results"] %> results (<%= seconds %> seconds)</div>
+<%- ad_item = lambda do |a, i| -%>
+    <li class="result">
+      <span class="badge">Sponsored</span>
+      <h3><a href="<%= h click_url(a["link"], i) %>"><%= h a["title"] %></a></h3>
+      <cite><%= h a["displayed_link"] %></cite>
+    </li>
+<%- end -%>
+  <ol class="organic">
+<%- ad_item.call(r["ads"][0], 0) if r["ads"][0] -%>
+<%- r["organic"].each_with_index do |o, n| -%>
+    <li class="result">
+      <h3><a href="<%= h o["link"] %>"><%= h o["title"] %></a></h3>
+      <cite><%= h o["displayed_link"] %></cite>
+      <p class="snippet"><% if o["date"] %><span class="date"><%= h o["date"] %></span> — <% end %><%= highlight o["snippet"] %></p>
+<%- if o["sitelinks"] -%>
+      <ul class="sitelinks">
+<%- o["sitelinks"].each do |s| -%>
+        <li><a href="<%= h s["link"] %>"><%= h s["title"] %></a></li>
+<%- end -%>
+      </ul>
+<%- end -%>
+    </li>
+<%- if n == 2 -%>
+<%- r["ads"].each_with_index { |a, i| ad_item.call(a, i) if i.positive? } -%>
+<%- end -%>
+<%- end -%>
+  </ol>
+  <div class="related">
+    <h2>Related searches</h2>
+<%- r["related_searches"].each do |q| -%>
+    <a href="<%= h search_url(q) %>"><%= h q %></a>
+<%- end -%>
+  </div>
+</main>
+<footer><a href="/privacy">Privacy</a> <a href="/terms">Terms</a></footer>
+</body>
+</html>

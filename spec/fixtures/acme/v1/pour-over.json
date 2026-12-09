@@ -1,0 +1,71 @@
+{
+  "query": "pour over coffee ratio",
+  "total_results": 12600000,
+  "ads": [
+    {
+      "position": 1,
+      "title": "Specialty Beans Delivered Fresh - First Bag Free",
+      "link": "https://www.beanpost.example/subscribe?promo=acme",
+      "displayed_link": "www.beanpost.example"
+    },
+    {
+      "position": 2,
+      "title": "Gooseneck Kettles - Precise Pour Control",
+      "link": "https://kettleworks.example/gooseneck",
+      "displayed_link": "kettleworks.example/gooseneck"
+    }
+  ],
+  "organic_results": [
+    {
+      "position": 1,
+      "title": "The Perfect Pour Over Ratio (And Why 1:16 Works)",
+      "link": "https://www.brewguide.example/pour-over-ratio",
+      "displayed_link": "www.brewguide.example › pour-over-ratio",
+      "date": "May 6, 2026",
+      "snippet": "Start with 1:16, that is 15 g of coffee to 240 g of water, then adjust grind size before you change the ratio."
+    },
+    {
+      "position": 2,
+      "title": "Pour over coffee ratio calculator",
+      "link": "https://coffeecalc.example/pour-over",
+      "displayed_link": "coffeecalc.example › pour-over",
+      "snippet": "Enter cups or grams and get the coffee dose, water weight and a bloom amount of twice the dose."
+    },
+    {
+      "position": 3,
+      "title": "What ratio do you use for V60? - r/Coffee",
+      "link": "https://www.reddit.com/r/Coffee/comments/9z8y7x/v60_ratio/",
+      "displayed_link": "www.reddit.com › r › Coffee",
+      "date": "Aug 19, 2026",
+      "snippet": "1:15 for light roasts, 1:17 for darker ones. Most of the thread agrees grind and water temperature matter more."
+    },
+    {
+      "position": 4,
+      "title": "How to Brew Pour Over Coffee - Step by Step",
+      "link": "https://www.homebarista.example/how-to-brew-pour-over",
+      "displayed_link": "www.homebarista.example › how-to-brew-pour-over",
+      "snippet": "Rinse the filter, bloom for 30-45 seconds, then pour in slow circles until you reach the target weight around 3:00."
+    },
+    {
+      "position": 5,
+      "title": "Coffee-to-water ratio - SCA brewing standards",
+      "link": "https://sca-like.example/brewing-standards",
+      "displayed_link": "sca-like.example › brewing-standards",
+      "snippet": "The golden cup standard recommends 55 g of coffee per litre of water, plus or minus 10 percent."
+    },
+    {
+      "position": 6,
+      "title": "Why your pour over tastes sour (and how to fix it)",
+      "link": "https://www.brewguide.example/sour-pour-over",
+      "displayed_link": "www.brewguide.example › sour-pour-over",
+      "date": "Nov 2, 2026",
+      "snippet": "Sour usually means under-extracted. Grind finer or use hotter water before touching the ratio."
+    }
+  ],
+  "related_searches": [
+    "v60 ratio",
+    "chemex ratio",
+    "pour over water temperature",
+    "coffee to water ratio grams"
+  ]
+}

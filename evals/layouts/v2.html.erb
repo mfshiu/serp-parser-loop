@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title><%= h r["query"] %> - Acme Search</title>
+</head>
+<body class="srp">
+<div id="searchform">
+  <a href="/" class="logo">Acme</a>
+  <form action="/search" method="get" role="search"><input type="search" name="q" value="<%= h r["query"] %>" aria-label="Search"></form>
+</div>
+<div id="search-root">
+  <div id="result-stats">About <%= commas r["total_results"] %> results <nobr>(<%= seconds %> seconds)</nobr></div>
+<%- unless r["ads"].empty? -%>
+  <section class="sponsored" aria-label="Sponsored results">
+<%- r["ads"].each_with_index do |a, i| -%>
+    <div class="sp-item">
+      <div class="sp-tag">Sponsored</div>
+      <a class="sp-link" href="<%= h click_url(a["link"], i) %>"><span class="sp-title"><%= h a["title"] %></span></a>
+      <span class="sp-display"><%= h a["displayed_link"] %></span>
+    </div>
+<%- end -%>
+  </section>
+<%- end -%>
+  <div id="rso">
+<%- r["organic"].each_with_index do |o, i| -%>
+    <div class="rc-item" data-pos="<%= i + 1 %>">
+      <div class="rc-head"><a class="rc-title" href="<%= h o["link"] %>"><%= h o["title"] %></a></div>
+      <span class="rc-url"><%= h o["displayed_link"] %></span>
+      <div class="rc-desc"><% if o["date"] %><span class="rc-date"><%= h o["date"] %></span> · <% end %><%= highlight o["snippet"] %></div>
+<%- if o["sitelinks"] -%>
+      <div class="rc-sitelinks">
+<%- o["sitelinks"].each do |s| -%>
+        <a href="<%= h s["link"] %>"><%= h s["title"] %></a>
+<%- end -%>
+      </div>
+<%- end -%>
+    </div>
+<%- end -%>
+  </div>
+  <div class="rc-related">
+    <span class="rc-related-title">People also search for</span>
+<%- r["related_searches"].each do |q| -%>
+    <a class="rc-rel" href="<%= h search_url(q) %>"><%= h q %></a>
+<%- end -%>
+  </div>
+</div>
+<footer><a href="/privacy">Privacy</a> <a href="/terms">Terms</a></footer>
+</body>
+</html>

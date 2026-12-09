@@ -1,0 +1,28 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Parses result pages with the parser on disk and prints a JSON array of
+# {"file", "result", "error"}, one entry per page.
+#
+#   bin/parse captures/acme/nokogiri-css.html [more.html ...]
+
+require "bundler/setup"
+require "json"
+
+load_error = begin
+  require_relative "../lib/serp_parser"
+  nil
+rescue ScriptError, StandardError => e
+  "parser failed to load: #{e.class}: #{e.message.lines.first&.strip}"
+end
+
+out = ARGV.map do |path|
+  next { "file" => path, "result" => nil, "error" => load_error } if load_error
+
+  begin
+    { "file" => path, "result" => SerpParser::Acme.parse(File.read(path, encoding: "UTF-8")), "error" => nil }
+  rescue StandardError => e
+    { "file" => path, "result" => nil, "error" => "#{e.class}: #{e.message.lines.first&.strip}" }
+  end
+end
+puts JSON.pretty_generate(out)

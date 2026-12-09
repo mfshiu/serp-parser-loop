@@ -1,0 +1,287 @@
+# Ground truth for the fictional "Acme Search" engine.
+# Every layout in evals/layouts renders these records; a correct parser returns them exactly.
+# "visible" queries become the captures the loop sees; "hidden" ones are only used to grade the fix.
+
+- id: nokogiri-css
+  split: visible
+  query: ruby nokogiri css selector
+  total_results: 1840000
+  ads:
+    - title: Learn Ruby Scraping in a Weekend - Hands-on Course
+      link: https://courses.rubycraft.example/scraping?utm_source=acme
+      displayed_link: courses.rubycraft.example
+  organic:
+    - title: Searching an HTML / XML Document - Nokogiri
+      link: https://nokogiri.org/tutorials/searching_a_xml_html_document.html
+      displayed_link: nokogiri.org › tutorials › searching
+      snippet: Nokogiri lets you search a document with CSS selectors or XPath. Use css for simple queries & at_css when you only need the first match.
+      sitelinks:
+        - title: Parsing an HTML document
+          link: https://nokogiri.org/tutorials/parsing_an_html_xml_document.html
+        - title: Modifying a document
+          link: https://nokogiri.org/tutorials/modifying_an_html_xml_document.html
+        - title: Installation
+          link: https://nokogiri.org/tutorials/installing_nokogiri.html
+    - title: Nokogiri::XML::Searchable#css (Nokogiri 1.19 API)
+      link: https://nokogiri.org/rdoc/Nokogiri/XML/Searchable.html
+      displayed_link: nokogiri.org › rdoc › Searchable
+      snippet: Search this object for CSS rules. Rules may be any number of CSS selectors, and the result is a NodeSet in document order.
+    - title: How do I select elements by class with Nokogiri? - Stack Overflow
+      link: https://stackoverflow.com/questions/4116785/nokogiri-select-by-class
+      displayed_link: stackoverflow.com › questions › 4116785
+      date: Jan 12, 2025
+      snippet: Use doc.css(".my-class") for every match, or doc.at_css("div.my-class") for the first one. Pseudo-classes like :nth-child also work.
+    - title: "Web scraping in Ruby: Nokogiri vs. Oga vs. Ox"
+      link: https://blog.scrapefield.example/ruby-html-parsers-compared
+      displayed_link: blog.scrapefield.example › ruby-html-parsers-compared
+      date: Aug 4, 2026
+      snippet: We parsed 50,000 result pages with three gems. Nokogiri's HTML5 parser was the most forgiving with broken markup; Ox was fastest.
+    - title: sparklemotion/nokogiri - GitHub
+      link: https://github.com/sparklemotion/nokogiri
+      displayed_link: github.com › sparklemotion › nokogiri
+      snippet: Nokogiri (鋸) makes it easy and painless to work with XML and HTML from Ruby. It provides a sensible API for reading, writing and querying documents.
+    - title: CSS selectors cheat sheet for scrapers
+      link: https://devnotes.example/css-selectors-for-scrapers
+      displayed_link: devnotes.example › css-selectors-for-scrapers
+      date: Feb 27, 2026
+      snippet: Attribute selectors such as a[href^="https"] and :not() save you from fragile class names that change every deploy.
+    - title: Nokogiri tutorial - parse HTML with Ruby
+      link: https://www.rubyguides.example/nokogiri-tutorial/
+      displayed_link: www.rubyguides.example › nokogiri-tutorial
+      snippet: Learn how to fetch a page, find links with css("a"), and read attributes with node["href"].
+  related_searches:
+    - nokogiri xpath vs css
+    - nokogiri at_css
+    - nokogiri html5 parser
+    - ruby scrape table to csv
+
+- id: trail-shoes
+  split: visible
+  query: best trail running shoes 2026
+  total_results: 98300000
+  ads:
+    - title: Trail Shoes Sale - Up to 40% Off | RidgeRun
+      link: https://www.ridgerun.example/sale/trail?campaign=winter26
+      displayed_link: www.ridgerun.example/sale
+    - title: Free Gait Analysis With Every Pair - Summit Sports
+      link: https://summitsports.example/gait-analysis
+      displayed_link: summitsports.example
+  organic:
+    - title: The 9 Best Trail Running Shoes of 2026, Tested
+      link: https://www.outdoorlab.example/gear/best-trail-running-shoes
+      displayed_link: www.outdoorlab.example › gear › best-trail-running-shoes
+      date: Nov 18, 2026
+      snippet: We logged 1,200 miles on rocks, mud and switchbacks. Our top pick balances grip, cushioning and a secure heel for long days.
+    - title: Best trail running shoes for beginners - r/trailrunning
+      link: https://www.reddit.com/r/trailrunning/comments/1q2w3e/best_trail_shoes_for_beginners/
+      displayed_link: www.reddit.com › r › trailrunning
+      date: Sep 30, 2026
+      snippet: Start with something forgiving. Most people here recommend a moderate drop and a lugged outsole before you go minimal.
+    - title: Trail Running Shoe Buying Guide | RunnersHQ
+      link: https://runnershq.example/guides/trail-shoe-buying-guide
+      displayed_link: runnershq.example › guides
+      snippet: Lug depth, rock plates, drop & stack height explained, plus how a trail shoe should fit compared with a road shoe.
+    - title: Waterproof vs. Breathable Trail Shoes - Which Should You Buy?
+      link: https://www.mountaintrail.example/waterproof-vs-breathable
+      displayed_link: www.mountaintrail.example › waterproof-vs-breathable
+      snippet: Waterproof membranes keep puddles out but trap sweat in summer. For most runners a breathable upper that drains quickly is the better choice.
+    - title: 2026 Trail Shoe Review Roundup
+      link: https://gearjunkie-like.example/trail-shoe-roundup-2026
+      displayed_link: gearjunkie-like.example › trail-shoe-roundup-2026
+      date: Oct 2, 2026
+      snippet: Fourteen new models this year. The biggest trend is wider forefoot platforms and softer foams carried over from road racing.
+    - title: How long do trail running shoes last?
+      link: https://runnershq.example/faq/trail-shoe-lifespan
+      displayed_link: runnershq.example › faq
+      snippet: Expect 300 to 500 miles. Rocky terrain wears the lugs faster, so check the outsole every month.
+    - title: Trail running shoes - Wikipedia
+      link: https://en.wikipedia.org/wiki/Trail_running
+      displayed_link: en.wikipedia.org › wiki › Trail_running
+      snippet: Trail running is a sport which consists of running and hiking over trails, often in mountainous terrain, with dedicated footwear.
+  related_searches:
+    - best waterproof trail running shoes
+    - trail running shoes for wide feet
+    - zero drop trail shoes
+    - trail vs road running shoes
+
+- id: rehab-bus
+  split: visible
+  query: 台北 復康巴士 預約
+  total_results: 412000
+  ads: []
+  organic:
+    - title: 臺北市復康巴士預約訂車系統
+      link: https://www.rehabus.example/booking
+      displayed_link: www.rehabus.example › booking
+      snippet: 線上預約復康巴士，可預約 14 天內的車趟。每日早上 8 點開放隔日以後的預約，也可撥打訂車專線。
+      sitelinks:
+        - title: 訂車規定
+          link: https://www.rehabus.example/rules
+        - title: 常見問題
+          link: https://www.rehabus.example/faq
+    - title: 復康巴士怎麼訂？第一次預約流程整理
+      link: https://blog.carenotes.example/rehabus-first-booking
+      displayed_link: blog.carenotes.example › rehabus-first-booking
+      date: Jun 3, 2026
+      snippet: 第一次使用要先申請乘車資格，核准後才能預約。本文整理電話與網路預約的差別，以及常見被退件的原因。
+    - title: 復康巴士 - 維基百科，自由的百科全書
+      link: https://zh.wikipedia.org/wiki/%E5%BE%A9%E5%BA%B7%E5%B7%B4%E5%A3%AB
+      displayed_link: zh.wikipedia.org › wiki › 復康巴士
+      snippet: 復康巴士是為身心障礙者提供的接送服務，車輛配有輪椅升降設備，由地方政府委託業者營運。
+    - title: 長照交通接送服務 | 衛生福利部
+      link: https://www.mohw.example/ltc/transport
+      displayed_link: www.mohw.example › ltc › transport
+      snippet: 長照需要等級第 4 級以上的長輩可使用交通接送服務，往返醫療院所，費用依失能等級與距離計算。
+    - title: 復康巴士預約不到怎麼辦？家屬經驗分享
+      link: https://forum.familycare.example/t/rehabus-tips/8812
+      displayed_link: forum.familycare.example › rehabus-tips
+      date: Oct 21, 2026
+      snippet: 熱門時段很快就滿，建議開放時間一到就打電話；也可以先登記候補，取消的車趟會依序釋出。
+    - title: 新北市復康巴士服務說明
+      link: https://www.ntpc-care.example/rehabus
+      displayed_link: www.ntpc-care.example › rehabus
+      snippet: 新北市與臺北市分別營運，跨縣市就醫需依起點所在地預約，部分路線提供共乘。
+  related_searches:
+    - 復康巴士 電話預約
+    - 復康巴士 收費標準
+    - 復康巴士 候補
+    - 長照 交通接送 申請
+
+- id: pg-vacuum
+  split: hidden
+  query: postgres vacuum full vs vacuum
+  total_results: 3210000
+  ads:
+    - title: Managed Postgres With Zero-Downtime Maintenance
+      link: https://www.pgcloud.example/managed-postgres?src=acme
+      displayed_link: www.pgcloud.example
+  organic:
+    - title: "PostgreSQL Documentation: 24.1. Routine Vacuuming"
+      link: https://www.postgresql.org/docs/current/routine-vacuuming.html
+      displayed_link: www.postgresql.org › docs › current › routine-vacuuming
+      snippet: Plain VACUUM reclaims space for reuse and can run in parallel with reads and writes. VACUUM FULL rewrites the table and needs an exclusive lock.
+      sitelinks:
+        - title: VACUUM command
+          link: https://www.postgresql.org/docs/current/sql-vacuum.html
+        - title: Autovacuum daemon
+          link: https://www.postgresql.org/docs/current/routine-vacuuming.html#AUTOVACUUM
+    - title: When should I use VACUUM FULL? - Database Administrators Stack Exchange
+      link: https://dba.stackexchange.com/questions/32371/vacuum-full-when
+      displayed_link: dba.stackexchange.com › questions › 32371
+      date: Mar 9, 2024
+      snippet: Almost never on a busy table. Use pg_repack if you need to shrink a bloated table without blocking writes for minutes.
+    - title: "VACUUM vs VACUUM FULL: what actually happens on disk"
+      link: https://pganalyze-like.example/blog/vacuum-vs-vacuum-full
+      displayed_link: pganalyze-like.example › blog
+      date: Jul 15, 2026
+      snippet: Plain vacuum marks dead tuples free; VACUUM FULL writes a new copy of the table & its indexes, then swaps the files.
+    - title: Table bloat in Postgres - a practical guide
+      link: https://engineering.shopfront.example/postgres-table-bloat
+      displayed_link: engineering.shopfront.example › postgres-table-bloat
+      snippet: How we found 40 GB of bloat with pgstattuple and removed it with pg_repack during business hours.
+    - title: Tuning autovacuum for write-heavy tables
+      link: https://devnotes.example/autovacuum-tuning
+      displayed_link: devnotes.example › autovacuum-tuning
+      date: Apr 2, 2026
+      snippet: Lower autovacuum_vacuum_scale_factor on large tables so vacuum starts after thousands of dead rows instead of millions.
+    - title: pg_repack - Reorganize tables in PostgreSQL databases with minimal locks
+      link: https://github.com/reorg/pg_repack
+      displayed_link: github.com › reorg › pg_repack
+      snippet: pg_repack removes bloat from tables and indexes and can restore the physical order of clustered indexes, online.
+    - title: VACUUM FULL locks the table - Rails and Postgres in production
+      link: https://www.railsops.example/posts/vacuum-full-locks
+      displayed_link: www.railsops.example › posts
+      snippet: Our Sidekiq jobs piled up for 20 minutes because a cron job ran VACUUM FULL on the jobs table. Here is what we changed.
+  related_searches:
+    - postgres autovacuum settings
+    - pg_repack vs vacuum full
+    - postgres table bloat query
+    - vacuum analyze
+
+- id: pour-over
+  split: hidden
+  query: pour over coffee ratio
+  total_results: 12600000
+  ads:
+    - title: Specialty Beans Delivered Fresh - First Bag Free
+      link: https://www.beanpost.example/subscribe?promo=acme
+      displayed_link: www.beanpost.example
+    - title: Gooseneck Kettles - Precise Pour Control
+      link: https://kettleworks.example/gooseneck
+      displayed_link: kettleworks.example/gooseneck
+  organic:
+    - title: The Perfect Pour Over Ratio (And Why 1:16 Works)
+      link: https://www.brewguide.example/pour-over-ratio
+      displayed_link: www.brewguide.example › pour-over-ratio
+      date: May 6, 2026
+      snippet: Start with 1:16, that is 15 g of coffee to 240 g of water, then adjust grind size before you change the ratio.
+    - title: Pour over coffee ratio calculator
+      link: https://coffeecalc.example/pour-over
+      displayed_link: coffeecalc.example › pour-over
+      snippet: Enter cups or grams and get the coffee dose, water weight and a bloom amount of twice the dose.
+    - title: What ratio do you use for V60? - r/Coffee
+      link: https://www.reddit.com/r/Coffee/comments/9z8y7x/v60_ratio/
+      displayed_link: www.reddit.com › r › Coffee
+      date: Aug 19, 2026
+      snippet: 1:15 for light roasts, 1:17 for darker ones. Most of the thread agrees grind and water temperature matter more.
+    - title: How to Brew Pour Over Coffee - Step by Step
+      link: https://www.homebarista.example/how-to-brew-pour-over
+      displayed_link: www.homebarista.example › how-to-brew-pour-over
+      snippet: Rinse the filter, bloom for 30-45 seconds, then pour in slow circles until you reach the target weight around 3:00.
+    - title: Coffee-to-water ratio - SCA brewing standards
+      link: https://sca-like.example/brewing-standards
+      displayed_link: sca-like.example › brewing-standards
+      snippet: The golden cup standard recommends 55 g of coffee per litre of water, plus or minus 10 percent.
+    - title: Why your pour over tastes sour (and how to fix it)
+      link: https://www.brewguide.example/sour-pour-over
+      displayed_link: www.brewguide.example › sour-pour-over
+      date: Nov 2, 2026
+      snippet: Sour usually means under-extracted. Grind finer or use hotter water before touching the ratio.
+  related_searches:
+    - v60 ratio
+    - chemex ratio
+    - pour over water temperature
+    - coffee to water ratio grams
+
+- id: sidekiq-retry
+  split: hidden
+  query: sidekiq retry exponential backoff
+  total_results: 268000
+  ads: []
+  organic:
+    - title: Error Handling - sidekiq/sidekiq Wiki - GitHub
+      link: https://github.com/sidekiq/sidekiq/wiki/Error-Handling
+      displayed_link: github.com › sidekiq › sidekiq › wiki › Error-Handling
+      snippet: Sidekiq retries failed jobs with an exponential backoff, about 25 times over 21 days, before moving them to the Dead set.
+      sitelinks:
+        - title: Best Practices
+          link: https://github.com/sidekiq/sidekiq/wiki/Best-Practices
+        - title: Advanced Options
+          link: https://github.com/sidekiq/sidekiq/wiki/Advanced-Options
+    - title: Customize retry delay with sidekiq_retry_in - Stack Overflow
+      link: https://stackoverflow.com/questions/27925125/sidekiq-retry-in
+      displayed_link: stackoverflow.com › questions › 27925125
+      date: Feb 3, 2025
+      snippet: Define sidekiq_retry_in in the worker and return the number of seconds; returning :kill sends the job straight to the Dead set.
+    - title: Retrying flaky HTTP calls in background jobs
+      link: https://www.railsops.example/posts/retry-flaky-http
+      displayed_link: www.railsops.example › posts
+      date: Sep 11, 2026
+      snippet: Add jitter so 10,000 failed jobs don't retry at the same second and knock the upstream API over again.
+    - title: Exponential backoff and jitter - AWS Architecture Blog
+      link: https://aws-like.example/blogs/architecture/exponential-backoff-and-jitter
+      displayed_link: aws-like.example › blogs › architecture
+      snippet: Full jitter spreads retries evenly and finishes the work with the fewest calls in most simulations.
+    - title: sidekiq_options retry and dead - API docs
+      link: https://www.rubydoc.example/gems/sidekiq/Sidekiq/Job/Options
+      displayed_link: www.rubydoc.example › gems › sidekiq
+      snippet: retry accepts true, false or a number of attempts; dead false skips the Dead set when retries run out.
+    - title: Idempotent jobs - why retries are only safe if your job is
+      link: https://devnotes.example/idempotent-jobs
+      displayed_link: devnotes.example › idempotent-jobs
+      snippet: A retry can run your job twice. Use a unique key in the database so the second run is a no-op.
+  related_searches:
+    - sidekiq retry count
+    - sidekiq dead jobs
+    - activejob retry_on wait
+    - sidekiq unique jobs

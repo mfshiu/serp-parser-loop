@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sorry...</title>
+</head>
+<body>
+<div id="sorry">
+  <h1>Unusual traffic from your network</h1>
+  <p>Our systems have detected unusual traffic from your computer network. Please complete the check below to continue to your search for "<%= h r["query"] %>".</p>
+  <form action="/sorry/verify" method="post">
+    <div class="captcha-widget" data-sitekey="6Lc-acme-demo"></div>
+    <input type="hidden" name="continue" value="<%= h "https://acme.example#{search_url(r['query'])}" %>">
+    <button type="submit">Continue</button>
+  </form>
+  <p class="meta">IP address: 203.0.113.42<br>Time: 2026-12-10T03:00:14Z</p>
+</div>
+</body>
+</html>

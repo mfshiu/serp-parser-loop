@@ -1,0 +1,39 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Runs the parser loop once.
+#
+#   bin/parser-loop                      fix in the working tree, no pull request
+#   bin/parser-loop --open-pr            commit to a branch and open a draft pull request
+#   bin/parser-loop --agent script:x.rb  use a scripted agent instead of Claude Code
+#
+# Default agents: Claude Sonnet first, Claude Opus if Sonnet's attempt fails verification.
+# Writes tmp/parser-loop/report.json and report.md. Exit status: 0 healthy, fixed or handed off,
+# 1 gave up, 2 couldn't run.
+
+require "bundler/setup"
+require "optparse"
+require_relative "../loop/runner"
+
+root = File.expand_path("..", __dir__)
+opts = { agents: [], open_pr: false, max_turns: 40, max_budget_usd: 3.0, report_dir: nil }
+OptionParser.new do |o|
+  o.on("--agent SPEC", "claude:<model> or script:<path>; repeat for fallbacks") { |v| opts[:agents] << v }
+  o.on("--open-pr") { opts[:open_pr] = true }
+  o.on("--max-turns N", Integer) { |v| opts[:max_turns] = v }
+  o.on("--max-budget-usd USD", Float, "per attempt") { |v| opts[:max_budget_usd] = v }
+  o.on("--report-dir DIR") { |v| opts[:report_dir] = File.expand_path(v) }
+end.parse!
+
+specs = opts[:agents].empty? ? %w[claude:claude-sonnet-5-5 claude:claude-opus-5-5] : opts[:agents]
+agents = specs.map do |spec|
+  kind, arg = spec.split(":", 2)
+  case kind
+  when "claude" then ParserLoop::ClaudeCodeAgent.new(model: arg, max_turns: opts[:max_turns], max_budget_usd: opts[:max_budget_usd])
+  when "script" then ParserLoop::CommandAgent.new(arg)
+  else abort "unknown agent #{spec}"
+  end
+end
+
+report = ParserLoop::Runner.new(root:, agents:, open_pr: opts[:open_pr], report_dir: opts[:report_dir]).call
+exit({ "gave_up" => 1, "dirty_worktree" => 2, "agent_unavailable" => 2 }.fetch(report["outcome"], 0))

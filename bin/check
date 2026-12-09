@@ -1,0 +1,72 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Parses every capture and says which ones look broken. Runs in its own process, so it always
+# loads the parser as it is on disk right now.
+#
+#   bin/check            table, exit 1 if any capture is parser_broken
+#   bin/check --json     report for the loop
+#   bin/check --dir DIR  captures somewhere else (default captures/acme)
+
+require "bundler/setup"
+require "json"
+require "optparse"
+require_relative "../loop/checks"
+require_relative "../loop/triage"
+
+root = File.expand_path("..", __dir__)
+opts = { dir: File.join(root, "captures", "acme"), json: false }
+OptionParser.new do |o|
+  o.on("--json") { opts[:json] = true }
+  o.on("--dir DIR") { |v| opts[:dir] = File.expand_path(v) }
+end.parse!
+
+load_error = begin
+  require_relative "../lib/serp_parser"
+  nil
+rescue ScriptError, StandardError => e
+  "parser failed to load: #{e.class}: #{e.message.lines.first&.strip}"
+end
+
+def read_json(path)
+  File.exist?(path) ? JSON.parse(File.read(path, encoding: "UTF-8")) : nil
+end
+
+pages = Dir[File.join(opts[:dir], "*.html")].sort.map do |path|
+  html = File.read(path, encoding: "UTF-8")
+  meta = read_json(path.sub(/\.html\z/, ".meta.json")) || {}
+  result = nil
+  error = load_error
+  unless error
+    begin
+      result = SerpParser::Acme.parse(html)
+    rescue StandardError => e
+      error = "#{e.class}: #{e.message.lines.first&.strip}"
+    end
+  end
+  violations = result ? ParserLoop::Checks.run(result, last_good: read_json(path.sub(/\.html\z/, ".last_good.json")), html:) : []
+  status = ParserLoop::Triage.classify(html:, status: meta["status"], error:, violations:)
+  {
+    "id" => File.basename(path, ".html"),
+    "file" => path.delete_prefix("#{root}/").tr("\\", "/"),
+    "status" => status,
+    "http_status" => meta["status"],
+    "error" => error,
+    "counts" => { "organic" => Array(result&.dig("organic_results")).size, "ads" => Array(result&.dig("ads")).size },
+    "violations" => violations.map(&:to_h)
+  }
+end
+
+summary = pages.map { |p| p["status"] }.tally.map { |status, n| "#{n} #{status}" }.join(", ")
+if opts[:json]
+  puts JSON.pretty_generate("summary" => summary, "pages" => pages)
+else
+  pages.each do |p|
+    puts "#{p['status'].ljust(14)} #{p['file']}  (#{p['counts']['organic']} organic, #{p['counts']['ads']} ads)"
+    puts "    #{p['error']}" if p["error"]
+    p["violations"].first(8).each { |v| puts "    #{v['code']}: #{v['detail']}" }
+    puts "    ...and #{p['violations'].size - 8} more" if p["violations"].size > 8
+  end
+  puts "#{pages.size} captures: #{summary.empty? ? 'none' : summary}"
+end
+exit(pages.any? { |p| p["status"] == "parser_broken" } ? 1 : 0)

@@ -1,0 +1,40 @@
+<%#
+  Client-side rendering: the server sends an empty shell and the results as JSON for the app to hydrate.
+-%>
+<%-
+  blocks = r["ads"].each_with_index.map do |a, i|
+    { "kind" => "ad", "slot" => "top", "headline" => a["title"], "target" => click_url(a["link"], i), "display" => a["displayed_link"] }
+  end
+  blocks += r["organic"].each_with_index.map do |o, i|
+    {
+      "kind" => "web", "rank" => i + 1, "headline" => o["title"], "target" => o["link"], "display" => o["displayed_link"],
+      "published" => o["date"], "summary" => o["snippet"],
+      "deeplinks" => (o["sitelinks"] || []).map { |s| { "label" => s["title"], "target" => s["link"] } }
+    }
+  end
+  state = {
+    "version" => 5,
+    "query" => { "text" => r["query"], "lang" => r["query"].match?(/\p{Han}/) ? "zh-TW" : "en" },
+    "stats" => { "approx" => r["total_results"], "took_ms" => (r["id"].sum % 400) + 90 },
+    "blocks" => blocks,
+    "refinements" => r["related_searches"].map { |q| { "text" => q, "href" => search_url(q) } }
+  }
+-%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title><%= h r["query"] %> - Acme Search</title>
+<link rel="stylesheet" href="/static/app.3f9c1.css">
+</head>
+<body>
+<header class="top">
+  <a href="/" class="logo">Acme</a>
+  <form action="/search" method="get"><input type="text" name="q" value="<%= h r["query"] %>"><button type="submit">Search</button></form>
+</header>
+<div id="app" data-hydrate="results"><div class="skeleton" aria-busy="true"></div></div>
+<noscript>Acme Search needs JavaScript to show results.</noscript>
+<script id="__ACME_STATE__" type="application/json"><%= state_json(state) %></script>
+<script src="/static/app.3f9c1.js" defer></script>
+</body>
+</html>

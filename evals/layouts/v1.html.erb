@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title><%= h r["query"] %> - Acme Search</title>
+</head>
+<body>
+<header class="top">
+  <a href="/" class="logo">Acme</a>
+  <form action="/search" method="get"><input type="text" name="q" value="<%= h r["query"] %>"><button type="submit">Search</button></form>
+</header>
+<main id="results">
+  <div class="stats">About <%= commas r["total_results"] %> results (<%= seconds %> seconds)</div>
+<%- unless r["ads"].empty? -%>
+  <div class="ads">
+<%- r["ads"].each_with_index do |a, i| -%>
+    <div class="ad">
+      <span class="ad-label">Ad</span>
+      <a class="ad-title" href="<%= h click_url(a["link"], i) %>"><%= h a["title"] %></a>
+      <cite><%= h a["displayed_link"] %></cite>
+    </div>
+<%- end -%>
+  </div>
+<%- end -%>
+  <ol class="organic">
+<%- r["organic"].each do |o| -%>
+    <li class="result">
+      <h3><a href="<%= h o["link"] %>"><%= h o["title"] %></a></h3>
+      <cite><%= h o["displayed_link"] %></cite>
+      <p class="snippet"><% if o["date"] %><span class="date"><%= h o["date"] %></span> — <% end %><%= highlight o["snippet"] %></p>
+<%- if o["sitelinks"] -%>
+      <ul class="sitelinks">
+<%- o["sitelinks"].each do |s| -%>
+        <li><a href="<%= h s["link"] %>"><%= h s["title"] %></a></li>
+<%- end -%>
+      </ul>
+<%- end -%>
+    </li>
+<%- end -%>
+  </ol>
+  <div class="related">
+    <h2>Related searches</h2>
+<%- r["related_searches"].each do |q| -%>
+    <a href="<%= h search_url(q) %>"><%= h q %></a>
+<%- end -%>
+  </div>
+</main>
+<footer><a href="/privacy">Privacy</a> <a href="/terms">Terms</a></footer>
+</body>
+</html>
