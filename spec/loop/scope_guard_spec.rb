@@ -21,7 +21,7 @@ RSpec.describe ParserLoop::ClaudeCodeAgent do
     allowed = cmd[(cmd.index("--allowedTools") + 1)..]
     expect(allowed.grep(/\AEdit|\AWrite/)).to all(include("lib/serp_parser/**"))
     expect(allowed.grep(/\ABash/)).to contain_exactly("Bash(bundle exec rspec:*)", "Bash(bin/check:*)", "Bash(ruby bin/check:*)")
-    expect(cmd).to include("--permission-mode", "dontAsk", "--strict-mcp-config", "--no-session-persistence")
+    expect(cmd).to include("--permission-mode", "dontAsk", "--safe-mode", "--strict-mcp-config", "--no-session-persistence")
     expect(cmd.each_cons(2).to_a).to include(["--disallowedTools", "Read(evals/**)"])
   end
 

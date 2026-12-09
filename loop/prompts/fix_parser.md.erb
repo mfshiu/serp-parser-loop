@@ -32,6 +32,8 @@ The checks don't know the right answer. They flag what is always wrong: fewer th
 - `bin/check` parses every capture and lists what is still wrong.
 - `bundle exec rspec spec/parser` runs the golden tests for the old layouts.
 
+The shell runs only those two commands, exactly as written. Anything else (`cd`, pipes, `&&`, `find`, `ruby -e`, `python`) is refused, so look around with the Read, Grep and Glob tools and change files with Edit or Write.
+
 Both must pass before you stop. Then reply in three or four sentences: what changed in the markup, what you changed, and anything you're unsure about.
 <%- if previous -%>
 

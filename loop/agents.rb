@@ -13,9 +13,10 @@ module ParserLoop
   # Claude Code in headless mode, with only the tools this job needs.
   #
   # Edits are limited to lib/serp_parser/ and the shell to the two commands that check the work.
-  # No web access, no MCP servers, no saved session, and the evals (which hold the answers) are
-  # unreadable. The process gets a scrubbed environment, so it never sees the GitHub token the
-  # loop uses afterwards to open the pull request. Every tool call is kept in a transcript.
+  # No web access, no MCP servers, hooks, plugins or CLAUDE.md (--safe-mode), no saved session, and
+  # the evals (which hold the answers) are unreadable. The process gets a scrubbed environment and an
+  # empty config directory, so it never sees the GitHub token the loop uses afterwards to open the
+  # pull request, or anyone's Claude login. Every tool call is kept in a transcript.
   class ClaudeCodeAgent
     TOOLS = %w[Read Grep Glob Edit Write Bash].freeze
     ALLOWED = [
@@ -51,16 +52,16 @@ module ParserLoop
     def command
       cmd = [@bin, "-p", "--output-format", "stream-json", "--verbose", "--model", @model,
              "--max-turns", @max_turns.to_s, "--max-budget-usd", @max_budget_usd.to_s,
-             "--permission-mode", "dontAsk", "--no-session-persistence", "--strict-mcp-config"]
-      # --bare skips hooks, plugins, CLAUDE.md discovery and OAuth: only the API key counts.
-      cmd << "--bare" if credentials.key?("ANTHROPIC_API_KEY")
+             "--permission-mode", "dontAsk", "--safe-mode", "--no-session-persistence", "--strict-mcp-config"]
+      # Not --bare: its minimal mode keeps only Bash, Read and Edit, and without Grep and Glob the
+      # agent reaches for shell commands the allow list refuses.
       cmd + ["--tools", *TOOLS, "--disallowedTools", *DENIED, "--allowedTools", *ALLOWED]
     end
 
     private
 
-    # An API key is metered and works with --bare. A subscription token is cheaper on a plan with
-    # headroom, within the plan's terms.
+    # An API key is metered per token. A subscription token is cheaper on a plan with headroom,
+    # within the plan's terms.
     def credentials
       return { "ANTHROPIC_API_KEY" => ENV["ANTHROPIC_API_KEY"] } unless ENV["ANTHROPIC_API_KEY"].to_s.empty?
       return { "CLAUDE_CODE_OAUTH_TOKEN" => ENV["CLAUDE_CODE_OAUTH_TOKEN"] } unless ENV["CLAUDE_CODE_OAUTH_TOKEN"].to_s.empty?
